@@ -20,6 +20,9 @@ AXIS = '1' # q-521 is a single axis stage
 
 POLL_MS = 200  # how often the position display refreshes
 MICRON_SCALE = 1000.0
+DEFAULT_VEL_MICRONS_PER_SEC = 200.0
+DEFAULT_ACCEL_MICRONS_PER_SEC2 = 500.0
+DEFAULT_DECEL_MICRONS_PER_SEC2 = 500.0
 
 
 class StageControlWindow(tk.Tk):
@@ -155,12 +158,9 @@ class StageControlWindow(tk.Tk):
         return value / MICRON_SCALE
 
     def _load_current_params(self):
-        try:
-            self.vel_var.set(self._to_microns(self.pidevice.qVEL(self.axis)[self.axis]))
-            self.acc_var.set(self._to_microns(self.pidevice.qACC(self.axis)[self.axis]))
-            self.dec_var.set(self._to_microns(self.pidevice.qDEC(self.axis)[self.axis]))
-        except Exception as e:
-            self._show_error(e)
+        self.vel_var.set(DEFAULT_VEL_MICRONS_PER_SEC)
+        self.acc_var.set(DEFAULT_ACCEL_MICRONS_PER_SEC2)
+        self.dec_var.set(DEFAULT_DECEL_MICRONS_PER_SEC2)
 
     def _show_error(self, e):
         messagebox.showerror('Controller error', str(e))
