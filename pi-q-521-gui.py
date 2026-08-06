@@ -6,6 +6,9 @@ jogging/stepping/limit moves/parameter changes.
 
 Requires: pipython, tkinter (tkinter ships with standard Python on Windows/Mac;
 on Linux you may need `sudo apt install python3-tk`)
+Edit: requires PI's GCS driver to connect to the controller (installed as part
+of PI's Software Suite).
+
 """
 
 import tkinter as tk
